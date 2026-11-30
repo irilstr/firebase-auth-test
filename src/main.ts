@@ -13,12 +13,12 @@ import { initializeApp } from "firebase/app";
 import { getFirestore, collection, addDoc, getDocs } from "firebase/firestore";
 // Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyCF8ZYl4l-VAuyZKx7pmxIixN8no6gYz_Q",
-  authDomain: "innlogging-f887d.firebaseapp.com",
-  projectId: "innlogging-f887d",
-  storageBucket: "innlogging-f887d.firebasestorage.app",
-  messagingSenderId: "564444532257",
-  appId: "1:564444532257:web:a0434e221d343348245d60"
+  apiKey: "AIzaSyB9FvCxOBC_tx2FnBudS6LrIFC1IeqA6xM",
+  authDomain: "hundeklubben-992a1.firebaseapp.com",
+  projectId: "hundeklubben-992a1",
+  storageBucket: "hundeklubben-992a1.firebasestorage.app",
+  messagingSenderId: "241216948265",
+  appId: "1:241216948265:web:52e3c4e14f7290d8427438"
 };
 
 // Initialize Firebase
