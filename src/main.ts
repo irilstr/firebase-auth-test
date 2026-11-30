@@ -1,6 +1,7 @@
 /* === IMPORT === */
 
 import './style.css'
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword } from 'firebase/auth';
 
 
 
@@ -22,6 +23,8 @@ const firebaseConfig = {
 
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
+// Initialize Firebase Authentication and get a reference to the service
+const auth = getAuth(app);
 // Initialize Cloud Firestore and get a reference to the service
 const db = getFirestore(app);
 
@@ -50,30 +53,50 @@ showLoggedOutView()
 
 /* == AUTENTISERINGSFUNKSJONER == */
 function authSignInWithEmail() {
-  console.log("Signed in with email!")
+  const email = emailInput!.value
+  const password = passwordInput!.value
+  signInWithEmailAndPassword(auth, email, password)
+    .then((userCredential) => {
+      console.log(userCredential.user)
+      showLoggedInView()
+    })
+    .catch((error) => {
+      console.log(error.message)
+      alert(error.message)
+    });
 }
 
 function authRegisterWithEmail() {
-  console.log("Registered with email!")
+  const email = emailInput!.value
+  const password = passwordInput!.value
+  createUserWithEmailAndPassword(auth, email, password)
+    .then((userCredential) => {
+      console.log(userCredential.user)
+      showLoggedInView()
+    })
+    .catch((error) => {
+      console.error(error.message)
+      alert(error.message)
+    });
 }
 
 
 /* == UI-FUNKSJONER == */
-function showLoggedOutView(){
-  if(loggedOutView) {
+function showLoggedOutView() {
+  if (loggedOutView) {
     loggedOutView.style.display = "flex"
   }
-  if(loggedInView) {
+  if (loggedInView) {
     loggedInView.style.display = "none"
   }
 }
 
 
-function showLoggedInView(){
-  if(loggedOutView) {
+function showLoggedInView() {
+  if (loggedOutView) {
     loggedOutView.style.display = "none"
   }
-  if(loggedInView) {
+  if (loggedInView) {
     loggedInView.style.display = "flex"
   }
 }
