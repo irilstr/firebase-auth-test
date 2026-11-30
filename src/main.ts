@@ -1,7 +1,13 @@
 /* === IMPORT === */
 
 import './style.css'
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword } from 'firebase/auth';
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  onAuthStateChanged,
+  signOut
+} from 'firebase/auth';
 
 
 
@@ -37,15 +43,24 @@ const emailInput = document.querySelector<HTMLInputElement>("#email-input")
 const passwordInput = document.querySelector<HTMLInputElement>("#password-input")
 const signInBtn = document.querySelector<HTMLButtonElement>("#sign-in-btn")
 const registerBtn = document.querySelector<HTMLButtonElement>("#register-btn")
+const signOutBtn = document.querySelector<HTMLButtonElement>("#sign-out-btn")
 
 /* == UI - HENDELSESLYTTERE == */
 signInBtn?.addEventListener("click", authSignInWithEmail)
 registerBtn?.addEventListener("click", authRegisterWithEmail)
+signOutBtn?.addEventListener("click", authSignOut)
 
 
 
 /* === HOVEDPROGRAM / KJØREKODE === */
-showLoggedOutView()
+
+onAuthStateChanged(auth, (user) => {
+  if (user) {
+    showLoggedInView()
+  } else {
+    showLoggedOutView()
+  }
+});
 
 
 
@@ -58,7 +73,6 @@ function authSignInWithEmail() {
   signInWithEmailAndPassword(auth, email, password)
     .then((userCredential) => {
       console.log(userCredential.user)
-      showLoggedInView()
     })
     .catch((error) => {
       console.log(error.message)
@@ -78,6 +92,16 @@ function authRegisterWithEmail() {
       console.error(error.message)
       alert(error.message)
     });
+}
+
+function authSignOut() {
+  signOut(auth)
+    .then(() => {
+      console.log("Bruker logget ut")
+    })
+    .catch((error) => {
+      console.error(error.message)
+    })
 }
 
 
